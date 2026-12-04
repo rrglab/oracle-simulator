@@ -1,0 +1,14 @@
+{
+  "name": "oracle-simulator",
+  "version": "0.1.0",
+  "description": "Local, question-driven simulation and reproducible scenario exploration",
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:core": "node --test test/core.test.mjs test/cosimulation.test.mjs test/orchestrator.test.mjs test/integration.test.mjs test/question.test.mjs test/public.test.mjs",
+    "simulate": "node scripts/simulate.mjs"
+  }
+}

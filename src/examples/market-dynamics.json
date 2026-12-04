@@ -1,0 +1,28 @@
+{
+  "schemaVersion":"exploration.v1",
+  "title":"Synthetic market dynamics: subscription vs transactional",
+  "seed":42,
+  "horizon":24,
+  "objective":"both",
+  "initial":{"cash":100,"customers":10,"trust":20,"support":0},
+  "weights":{"cash":1,"customers":1,"trust":0.5,"support":-1},
+  "worlds":[
+    {"id":"steady","assumptions":["Illustrative linear demand, not measured"],"rules":[{"id":"growth","effects":[{"metric":"customers","delta":1}]},{"id":"service-cost","effects":[{"metric":"cash","delta":0,"source":"customers","scale":-0.2}]}]},
+    {"id":"competitive","assumptions":["Illustrative competitive churn"],"rules":[{"id":"churn","effects":[{"metric":"customers","delta":1,"source":"customers","scale":-0.08}]},{"id":"service-cost","effects":[{"metric":"cash","delta":0,"source":"customers","scale":-0.2}]}]}
+  ],
+  "mechanisms":[
+    {"id":"referrals","hypothesis":"Trust can create additional referrals","nextTest":"Measure referral conversions conditional on customer satisfaction","rules":[{"id":"referral-growth","when":[{"metric":"trust","op":"gte","value":25}],"effects":[{"metric":"customers","delta":1,"source":"customers","scale":0.05}]}]},
+    {"id":"support-cascade","hypothesis":"Backlog can erode trust and demand","nextTest":"Measure churn following support delays in a manual pilot","rules":[{"id":"backlog","effects":[{"metric":"support","delta":0,"source":"customers","scale":0.15}]},{"id":"trust-loss","when":[{"metric":"support","op":"gt","value":25}],"effects":[{"metric":"trust","delta":-2},{"metric":"customers","delta":-1}]}]}
+  ],
+  "policies":[
+    {"id":"subscription","rules":[{"id":"revenue","effects":[{"metric":"cash","delta":-4,"source":"customers","scale":0.7}]},{"id":"support-capacity","when":[{"metric":"support","op":"gt","value":2}],"effects":[{"metric":"support","delta":-2},{"metric":"cash","delta":-1}]}]},
+    {"id":"transactional","rules":[{"id":"revenue","effects":[{"metric":"cash","delta":-1,"source":"customers","scale":0.35}]},{"id":"trust","effects":[{"metric":"trust","delta":0.5}]}]}
+  ],
+  "shocks":[
+    {"id":"competitor","assumption":"Illustrative competitor launch","effects":[{"metric":"customers","delta":-4}]},
+    {"id":"viral","assumption":"Illustrative positive coverage","effects":[{"metric":"customers","delta":4},{"metric":"trust","delta":5}]},
+    {"id":"outage","assumption":"Illustrative service interruption","effects":[{"metric":"trust","delta":-6},{"metric":"support","delta":8}]}
+  ],
+  "maxShocks":5,
+  "descriptors":[{"metric":"cash","width":20},{"metric":"customers","width":5}]
+}
