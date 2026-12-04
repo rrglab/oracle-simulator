@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Oracle Simulator | REHT Research Group</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand">ORACLE <span>SIMULATOR</span></div><a href="https://github.com/rrglab/oracle-simulator">Source &amp; documentation</a></header>
+<main>
+<section class="intro"><p class="eyebrow">REHT RESEARCH GROUP · OPEN SOURCE</p><h1>Explore what could happen.</h1><p>Build a model, change its assumptions, compare outcomes. Computation stays in your browser. Results are conditional simulations, not predictions.</p></section>
+<nav aria-label="Workspace"><button data-mode="question" aria-pressed="true">Question</button><button data-mode="explore" aria-pressed="false">Scenario model</button><button data-mode="discover" aria-pressed="false">Discover mechanism</button></nav>
+<div class="workspace">
+<section class="panel" aria-label="Simulation inputs">
+<h2 id="input-title">Question</h2>
+<div id="question-input">
+<label for="preset">Example</label><select id="preset">
+<option value="What happens to waiting times with 2 service points if demand increases by 25%?">Queue and capacity</option>
+<option value="How quickly does a cup cool from 80°C to 30°C at ambient 20°C?">Heat exchange</option>
+<option value="What if a reservoir starts with 1000 liters and its inflow decreases by 50% over 20 days?">Water balance</option>
+<option value="What if a reservoir uses feedback and conservation?">Adaptive reservoir</option>
+<option value="How does adoption spread through 1000 people over 20 days?">Adoption</option>
+<option value="What happens to waiting times with a cooling process and ventilation feedback?">Coupled heat and queue</option>
+</select>
+<label for="question">Your question</label><textarea id="question" rows="4"></textarea>
+<button id="prepare" class="secondary">Prepare model</button>
+<div id="assumptions"></div>
+</div>
+<div id="json-input" hidden>
+<label for="example">Example data</label><select id="example"><option value="resource-dynamics">Resource dynamics</option><option value="market-dynamics">Market dynamics</option></select>
+<div class="actions"><button id="load-example" class="secondary">Load example</button><label class="file-label">Open JSON<input id="file" type="file" accept=".json,application/json"></label></div>
+<label for="json">Model / observations (JSON)</label><textarea id="json" class="code" rows="18" spellcheck="false"></textarea>
+<div id="budget-field"><label for="budget">Search candidates per method</label><input id="budget" type="number" min="1" max="1000" value="100"></div>
+</div>
+<div class="actions"><button id="run">Run simulation</button><button id="cancel" class="secondary" disabled>Cancel</button></div>
+<p id="status" role="status" aria-live="polite">Prepare or run an example.</p>
+</section>
+<section class="panel results" aria-label="Simulation results">
+<div class="result-head"><h2>Results</h2><button id="export" class="secondary" disabled>Export JSON</button></div>
+<p id="result-info" class="muted">Run a model to see comparisons and trajectories.</p>
+<div id="summary"></div><div id="chart"></div><div class="actions"><button id="explore-hypothesis" class="secondary" hidden>Explore discovered hypothesis</button></div>
+<div class="actions"><button id="pin" class="secondary" disabled>Keep as reference</button><button id="clear-reference" class="secondary" disabled>Clear reference</button></div>
+<div id="reference"></div>
+<details><summary>Full result and receipt</summary><pre id="raw">No result yet.</pre></details>
+</section>
+</div>
+<footer>MIT · No accounts, model APIs or telemetry. Unsupported questions abstain. The continuous SciPy solver is available through the local CLI.</footer>
+</main><script type="module" src="app.mjs"></script></body></html>

@@ -3,6 +3,27 @@
 A local open-source toolkit for building, running and comparing simulations from
 explicit assumptions. Ask a supported question or provide a structured model.
 
+## Browser workbench
+
+Run locally without accounts, API keys or paid services:
+
+```sh
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:8080. Choose a question template, review or override the
+assumptions, run scenarios, inspect tables and time-series charts, retain a
+reference run, and export inputs and results as JSON. Load your own scenario
+or observation JSON, or use the synthetic examples. A supported discovery can
+be added to a new exploration as an optional, untested hypothesis. Unsupported
+questions abstain. The browser performs computations in a cancellable worker;
+the optional continuous SciPy solver remains a CLI feature.
+
+Static hosting: serve the generated `dist/` directory. No backend is required.
+The browser build changes only the pinned engines' crypto import to the local
+SHA-256 implementation; the original vendor files remain unchanged.
+
 ## Quick start
 
 Requires Node.js 20+. The core has no external runtime dependencies, no network
@@ -57,5 +78,13 @@ predictions or causal proof. The symbolic discovery grammar is bounded;
 independent observations and actual interventions are necessary for empirical
 validation. Question parsing is template-based, not general semantic inference.
 The public library is an experimental toolkit, not a production decision engine.
+
+## Verification
+
+`npm run test:web` verifies that browser-adapted engines produce the same
+results as the Node library. For end-to-end tests, install Python Playwright
+and Chromium, build the site and run `python3 scripts/test-browser.py`.
+The tests exercise desktop/mobile layouts, actual interactions, export and
+the absence of external requests.
 
 MIT licensed.
