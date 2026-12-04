@@ -1,6 +1,7 @@
+import {modelPrompt,validateProposal} from "./engine/model-spec.mjs";
 import {compileQuestion} from "./engine/question.mjs";
 const $=id=>document.getElementById(id);
-let mode="question",plan=null,current=null,reference=null,worker=null,serial=0,abortCurrent=null;
+let proposalNotes=null,mode="question",plan=null,current=null,reference=null,worker=null,serial=0,abortCurrent=null;
 const colors=["#087e78","#b66b27","#4869ad","#9b508e"];
 const fmt=x=>x===null||x===undefined?"—":typeof x==="number"?Number.isFinite(x)?Number(x.toPrecision(5)).toLocaleString("en-US",{maximumFractionDigits:6}):"—":String(x);
 function node(tag,text,parent){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(parent)parent.append(n);return n;}
@@ -43,7 +44,7 @@ function patch(){
  }));
 }
 function setMode(next){
- stop();mode=next;for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+ proposalNotes=null;stop();mode=next;for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
  $("question-input").hidden=mode!=="question";$("json-input").hidden=mode==="question";$("budget-field").hidden=mode!=="explore";
  $("input-title").textContent={question:"Question",explore:"Scenario model",discover:"Observation data"}[mode];
  $("run").textContent=mode==="discover"?"Discover mechanism":"Run simulation";
@@ -132,10 +133,10 @@ async function run(){
    const parsed=JSON.parse(raw);
    if(mode==="explore"){
     const b=$("budget").valueAsNumber;if(!Number.isInteger(b)||b<1||b>1000)throw Error("Choose a budget between 1 and 1000");
-    data={mode,problem:parsed,budget:b};
+    data={mode,problem:parsed,budget:b,...(proposalNotes?{proposalNotes}: {})};
    }else data={mode,observations:parsed};
   }
-  status("Running local simulation…");const value=await request(data);show(value,data);status(value.result?"Completed. Results are model-conditional.":value.plan.reason,!value.result);
+  status("Running local simulation…");const value=await request(data);show(value,data);status(value.result?"Completed. Results are model-conditional."+(data.proposalNotes?" Original AI proposal assumptions (verify against edited model): "+data.proposalNotes.join(" | "):""):value.plan.reason,!value.result);
  }catch(e){if(e.name!=="AbortError")status(e.message,true);}
 }
 for(const b of document.querySelectorAll("[data-mode]"))b.onclick=()=>setMode(b.dataset.mode);
@@ -154,5 +155,25 @@ $("explore-hypothesis").onclick=()=>{
 };
 $("pin").onclick=()=>{if(current?.value.result){reference=structuredClone(current);$("clear-reference").disabled=false;renderReference();}};
 $("clear-reference").onclick=()=>{reference=null;$("clear-reference").disabled=true;renderReference();};
+$("make-prompt").onclick=()=>{try{$("model-prompt").value=modelPrompt($("question").value);$("model-prompt").select();status("Copy this prompt into your preferred AI model.");}catch(e){status(e.message,true);}};
+$("review-model").onclick=()=>{try{
+ const p=validateProposal($("model-response").value);
+ if(p.status!=="ready"){status(p.reason,true);return;}
+ setMode("explore");proposalNotes=p.notes;$("json").value=JSON.stringify(p.problem,null,2);
+ status("AI-generated hypothesis. Review and edit before running. Original model assumptions: "+p.notes.join(" | "));
+}catch(e){status(e.message,true);}};
+if(["127.0.0.1","localhost"].includes(location.hostname)){
+ fetch("/api/model/status").then(r=>r.ok?r.json():null).then(r=>{$("generate-model").hidden=!r?.configured;}).catch(()=>{});
+}
+$("generate-model").onclick=async()=>{
+ const question=$("question").value;let token;
+ try{modelPrompt(question);stop();busy(true);$("generate-model").disabled=true;
+ const controller=new AbortController();token=serial;abortCurrent=()=>controller.abort();
+ status("Requesting model proposal from configured provider…");
+ const r=await fetch("/api/model/propose",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question}),signal:controller.signal});
+ const p=await r.json();if(token!==serial)return;if(!r.ok)throw Error(p.error??"Provider error");
+ $("model-response").value=JSON.stringify(validateProposal(p),null,2);status("Proposal received. Validate and review before running.");
+ }catch(e){if(e.name!=="AbortError")status(e.message,true);}finally{$("generate-model").disabled=false;if(token===serial){abortCurrent=null;busy(false);}}
+};
 $("question").value=$("preset").value;prepare();
 if(new URLSearchParams(location.search).has("selftest"))import("./selftest.mjs");

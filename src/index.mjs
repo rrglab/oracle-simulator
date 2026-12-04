@@ -28,3 +28,6 @@ export async function simulateQuestion(question,patch={}){
  }
  return {plan,model,result};
 }
+
+export {modelPrompt,validateProposal} from "./model-spec.mjs";
+export {proposeModel,providerConfig} from "./model-provider.mjs";
