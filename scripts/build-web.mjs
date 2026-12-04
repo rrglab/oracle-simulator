@@ -4,7 +4,7 @@ import {join} from "node:path";
 const root=fileURLToPath(new URL("../",import.meta.url)),out=join(root,"dist");
 await rm(out,{recursive:true,force:true});
 await mkdir(join(out,"engine","vendor","idea-factory"),{recursive:true});
-for(const f of ["core","simulation-core","cosimulation","orchestrator","orchestration-engines","question","browser-hash"])
+for(const f of ["core","simulation-core","cosimulation","orchestrator","orchestration-engines","question","browser-hash","model-spec"])
  await copyFile(join(root,"src",f+".mjs"),join(out,"engine",f+".mjs"));
 for(const f of ["index.js","discovery.js"]){
  const original=await readFile(join(root,"src","vendor","idea-factory",f),"utf8");

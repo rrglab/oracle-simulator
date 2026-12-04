@@ -24,6 +24,36 @@ Static hosting: serve the generated `dist/` directory. No backend is required.
 The browser build changes only the pinned engines' crypto import to the local
 SHA-256 implementation; the original vendor files remain unchanged.
 
+## Optional language model support
+
+The public static site supports any AI model through the **Use an AI model**
+panel: create a prompt, copy it to your model, paste its JSON response, validate
+and review the proposed simulation, then run. No API keys are sent to the
+static site.
+
+For direct generation, start the local server with an OpenAI-compatible API
+base URL and model identifier. Set the key through your shell or secret manager
+only if your provider requires one:
+
+```sh
+export ORACLE_MODEL_BASE_URL=http://127.0.0.1:11434/v1
+export ORACLE_MODEL_ID=your-installed-model
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:8080 (use the numeric loopback address). Optional
+`ORACLE_MODEL_API_KEY` stays on the local server. HTTPS endpoints are also
+supported; requests may incur provider costs and send the question to that
+provider. No automatic fallback, external tool use or model-directed code
+execution. Generation requires an explicit click. The model returns a bounded
+declarative scenario or abstains; it does not calculate the results. Generated
+assumptions must be reviewed before execution.
+
+CLI: `npm run simulate -- propose "Your question"` prints a validated
+proposal, not a simulation result. `npm run simulate -- prompt "Your question"`
+prints the portable prompt without calling a provider.
+
 ## Quick start
 
 Requires Node.js 20+. The core has no external runtime dependencies, no network

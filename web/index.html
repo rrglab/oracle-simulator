@@ -23,6 +23,12 @@
 <label for="question">Your question</label><textarea id="question" rows="4"></textarea>
 <button id="prepare" class="secondary">Prepare model</button>
 <div id="assumptions"></div>
+<details id="model-tools"><summary>Use an AI model (optional)</summary>
+<p class="muted">Generate a hypothetical simulation, review the JSON and assumptions, then run locally. A configured local server sends only your question to your chosen provider. On the public site, copy the prompt to any AI and paste its response.</p>
+<div class="actions"><button id="make-prompt" class="secondary">Create prompt</button><button id="generate-model" class="secondary" hidden>Generate with configured model</button></div>
+<label for="model-prompt">Prompt for your model</label><textarea id="model-prompt" rows="5" readonly></textarea>
+<label for="model-response">Model JSON response</label><textarea id="model-response" rows="6" spellcheck="false"></textarea>
+<button id="review-model" class="secondary">Validate and review model</button></details>
 </div>
 <div id="json-input" hidden>
 <label for="example">Example data</label><select id="example"><option value="resource-dynamics">Resource dynamics</option><option value="market-dynamics">Market dynamics</option></select>
@@ -42,5 +48,5 @@
 <details><summary>Full result and receipt</summary><pre id="raw">No result yet.</pre></details>
 </section>
 </div>
-<footer>MIT · No accounts, model APIs or telemetry. Unsupported questions abstain. The continuous SciPy solver is available through the local CLI.</footer>
+<footer>MIT · No accounts or telemetry. Model use is optional. Unsupported questions abstain. The continuous SciPy solver is available through the local CLI.</footer>
 </main><script type="module" src="app.mjs"></script></body></html>
