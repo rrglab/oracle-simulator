@@ -1,0 +1,27 @@
+{
+  "schemaVersion":"exploration.v1",
+  "title":"Synthetic resource allocation cascade",
+  "seed":42,
+  "horizon":32,
+  "objective":"stress",
+  "initial":{"reserve":50,"demand":3,"backlog":0},
+  "weights":{"reserve":1,"backlog":-2},
+  "worlds":[
+    {"id":"steady","assumptions":["Invented units and replenishment rate"],"rules":[{"id":"consume","effects":[{"metric":"reserve","delta":5,"source":"demand","scale":-1}]}]},
+    {"id":"slow","assumptions":["Invented reduced replenishment"],"rules":[{"id":"consume","effects":[{"metric":"reserve","delta":4,"source":"demand","scale":-1}]}]}
+  ],
+  "mechanisms":[
+    {"id":"cascade","hypothesis":"Resource scarcity creates backlog that increases demand","nextTest":"Measure whether low capacity causes retries and additional demand","rules":[{"id":"backlog","when":[{"metric":"reserve","op":"lt","value":20}],"effects":[{"metric":"backlog","delta":1}]},{"id":"retries","when":[{"metric":"backlog","op":"gt","value":3}],"effects":[{"metric":"demand","delta":0.5}]}]},
+    {"id":"leak","hypothesis":"Demand surges create lasting allocation losses","nextTest":"Trace unreleased capacity after demand surges","rules":[{"id":"loss","when":[{"metric":"demand","op":"gt","value":5}],"effects":[{"metric":"reserve","delta":-1}]}]}
+  ],
+  "policies":[
+    {"id":"unmanaged","rules":[]},
+    {"id":"adaptive","rules":[{"id":"shed","when":[{"metric":"demand","op":"gt","value":5}],"effects":[{"metric":"demand","delta":-1}]}]}
+  ],
+  "shocks":[
+    {"id":"surge","assumption":"Invented sustained demand increase","effects":[{"metric":"demand","delta":2}]},
+    {"id":"capacity-loss","assumption":"Invented one-time resource loss","effects":[{"metric":"reserve","delta":-10}]}
+  ],
+  "maxShocks":6,
+  "descriptors":[{"metric":"reserve","width":20},{"metric":"backlog","width":5}]
+}
