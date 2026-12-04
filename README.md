@@ -7,7 +7,7 @@ explicit assumptions. Ask a supported question or provide a structured model.
 
 Requires Node.js 20+. The core has no external runtime dependencies, no network
 calls and no API keys. The optional thermal composition example requires Python 3
-and SciPy.
+and SciPy. Use the [v0.1.0 public source release](https://github.com/rrglab/oracle-simulator/releases/tag/v0.1.0) for a pinned snapshot. **AI agent?** Read [AGENTS.md](AGENTS.md).
 
 ```sh
 npm run test:core
