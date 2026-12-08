@@ -13,7 +13,7 @@ for(const f of ["index.js","discovery.js"]){
 for(const f of ["LICENSE","provenance.json"])
  await copyFile(join(root,"src","vendor","idea-factory",f),join(out,"engine","vendor","idea-factory",f));
 await cp(join(root,"src","examples"),join(out,"examples"),{recursive:true});
-for(const f of ["index.html","style.css","app.mjs","worker.mjs","selftest.mjs"])
+for(const f of ["index.html","style.css","app.mjs","worker.mjs","selftest.mjs","favicon.svg","sitemap.xml"])
  await copyFile(join(root,"web",f),join(out,f));
 await copyFile(join(root,"LICENSE"),join(out,"LICENSE"));
 await writeFile(join(out,".nojekyll"),"");
