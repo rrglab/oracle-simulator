@@ -1,6 +1,6 @@
 # Oracle Simulator
 
-A local open-source toolkit for building, running and comparing simulations from
+A local source-available toolkit for building, running and comparing simulations from
 explicit assumptions. Ask a supported question or provide a structured model.
 
 ## Browser workbench
@@ -117,4 +117,7 @@ and Chromium, build the site and run `python3 scripts/test-browser.py`.
 The tests exercise desktop/mobile layouts, actual interactions, export and
 the absence of external requests.
 
-MIT licensed.
+[RSAL 1.0](LICENSE), source-available.
+
+## Licensing (prospective)
+[RSAL 1.0](LICENSE): up to two commercial human users free; from the third a commercial license is required. AI agents do not count. Prior MIT grants remain valid. [Paid subscriptions](https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt).
